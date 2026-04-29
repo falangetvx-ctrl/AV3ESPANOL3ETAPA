@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apostila Falange — Prueba 03</title>
+
+  <style>
+    :root{
+      --paper:#fffdf2;
+      --ink:#1f2937;
+      --blue:#2563eb;
+      --red:#d32f2f;
+      --pink:#f06292;
+      --green:#16a34a;
+      --yellow:#ffb300;
+      --orange:#f97316;
+      --violet:#7c3aed;
+      --border:#111827;
+      --shadow:0 10px 30px rgba(0,0,0,.18);
+    }
+
+    *{ box-sizing:border-box; }
+
+    html, body{
+      margin:0;
+      padding:0;
+    }
+
+    body{
+      background:#fce4ec;
+      font-family:"Segoe UI", Arial, sans-serif;
+      color:var(--ink);
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+
+    .topbar{
+      width:210mm;
+      margin:12px auto;
+      background:#fff;
+      padding:10px 14px;
+      border:2px solid #fbcfe8;
+      border-radius:14px;
+      box-shadow:var(--shadow);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+
+    .topbar strong{
+      color:var(--red);
+      font-size:15px;
+    }
+
+    .print-btn{
+      border:none;
+      background:linear-gradient(135deg, var(--pink), var(--red));
+      color:#fff;
+      font-weight:900;
+      font-size:15px;
+      padding:10px 18px;
+      border-radius:999px;
+      cursor:pointer;
+    }
+
+    .page{
+      width:210mm;
+      height:297mm;
+      margin:0 auto 12px auto;
+      padding:10mm 10mm 13mm 10mm;
+      background:var(--paper);
+      position:relative;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      break-after:page;
+      page-break-after:always;
+    }
+
+    .page::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 16% 6%, rgba(255,179,0,.18), transparent 22%),
+        radial-gradient(circle at 88% 12%, rgba(240,98,146,.14), transparent 24%),
+        radial-gradient(circle at 9% 92%, rgba(211,47,47,.09), transparent 24%);
+      pointer-events:none;
+    }
+
+    .content{
+      position:relative;
+      z-index:1;
+    }
+
+    .header{
+      border:2px solid var(--border);
+      border-radius:14px;
+      background:#fff;
+      padding:8px 10px;
+      text-align:center;
+      margin-bottom:8px;
+    }
+
+    .kicker{
+      font-size:11px;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:var(--pink);
+    }
+
+    h1{
+      margin:2px 0;
+      color:var(--red);
+      font-size:24px;
+      line-height:1.05;
+    }
+
+    .subtitle{
+      margin:0;
+      font-size:12px;
+      font-weight:800;
+      color:#374151;
+    }
+
+    .bars{
+      display:flex;
+      gap:5px;
+      margin:7px auto 0 auto;
+      justify-content:center;
+    }
+
+    .bar{
+      width:42px;
+      height:6px;
+      border-radius:999px;
+    }
+
+    .blue{background:var(--blue);}
+    .red{background:var(--red);}
+    .yellow{background:var(--yellow);}
+    .green{background:var(--green);}
+    .violet{background:var(--violet);}
+    .pink{background:var(--pink);}
+
+    .student-box{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:6px;
+      background:#fff;
+      border:2px dashed var(--pink);
+      border-radius:12px;
+      padding:7px;
+      margin-bottom:8px;
+    }
+
+    .student-box .full{ grid-column:1 / -1; }
+
+    .line{
+      border-bottom:2px solid #111827;
+      height:23px;
+      font-size:12px;
+      font-weight:800;
+      display:flex;
+      align-items:flex-end;
+    }
+
+    .section{
+      background:#fff;
+      border:2px solid #e5e7eb;
+      border-radius:12px;
+      padding:8px 9px;
+      margin:7px 0;
+      page-break-inside:avoid;
+      break-inside:avoid;
+    }
+
+    .section-title{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      margin:0 0 5px 0;
+      color:#111827;
+      font-size:17px;
+      line-height:1.15;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:3px 8px;
+      border-radius:999px;
+      background:var(--pink);
+      color:#fff;
+      font-size:10.5px;
+      font-weight:900;
+      text-transform:uppercase;
+      white-space:nowrap;
+    }
+
+    .badge.red{ background:var(--red); }
+    .badge.green{ background:var(--green); }
+    .badge.blue{ background:var(--blue); }
+    .badge.orange{ background:var(--orange); }
+    .badge.violet{ background:var(--violet); }
+    .badge.gold{ background:var(--yellow); color:#111; }
+
+    p{
+      margin:4px 0;
+      line-height:1.25;
+      font-size:13px;
+    }
+
+    .explain{
+      background:#fff1f2;
+      border-left:5px solid var(--pink);
+      padding:7px 8px;
+      border-radius:9px;
+      font-size:13px;
+      line-height:1.25;
+    }
+
+    .highlight{
+      color:var(--red);
+      font-size:19px;
+      font-weight:1000;
+    }
+
+    .family-grid{
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:7px;
+      margin-top:7px;
+    }
+
+    .family-card{
+      background:#fff;
+      border:2px solid #e5e7eb;
+      border-radius:12px;
+      text-align:center;
+      padding:7px 5px;
+      min-height:82px;
+      font-weight:900;
+      font-size:12.5px;
+    }
+
+    .emoji{
+      font-size:31px;
+      display:block;
+      margin-bottom:2px;
+    }
+
+    .word-bank{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      margin:6px 0;
+    }
+
+    .word{
+      border:2px solid #fb7185;
+      background:#fff1f2;
+      padding:5px 11px;
+      border-radius:999px;
+      font-weight:900;
+      font-size:12.5px;
+    }
+
+    .write-line{
+      height:25px;
+      border-bottom:2px solid #111827;
+      margin-top:3px;
+    }
+
+    .big-line{
+      height:34px;
+      border-bottom:2px solid #111827;
+      margin-top:5px;
+    }
+
+    .options{
+      display:grid;
+      gap:6px;
+      margin-top:6px;
+    }
+
+    .option{
+      border:2px solid #d1d5db;
+      border-radius:10px;
+      padding:7px 8px;
+      font-weight:800;
+      background:#f9fafb;
+      font-size:13px;
+    }
+
+    .match-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:6px;
+      margin-top:6px;
+    }
+
+    .match-item{
+      border:2px dashed #9ca3af;
+      border-radius:10px;
+      padding:7px 8px;
+      background:#f9fafb;
+      font-weight:900;
+      min-height:35px;
+      font-size:13px;
+    }
+
+    .heart-box{
+      background:#fff1f2;
+      border:2px solid var(--pink);
+      border-radius:12px;
+      padding:10px;
+      text-align:center;
+      font-weight:900;
+      color:var(--red);
+      font-size:17px;
+      margin:7px 0;
+    }
+
+    .sequence{
+      background:#eef2ff;
+      border:2px solid #c7d2fe;
+      border-radius:12px;
+      padding:8px;
+      font-weight:900;
+      text-align:center;
+    }
+
+    .orientation{
+      font-size:13px;
+      line-height:1.35;
+    }
+
+    .footer{
+      position:absolute;
+      left:10mm;
+      right:10mm;
+      bottom:5mm;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:10px;
+      font-weight:900;
+      color:#374151;
+      z-index:2;
+    }
+
+    .page-number{
+      width:26px;
+      height:26px;
+      border:2px dashed var(--red);
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--red);
+      background:#fff;
+    }
+
+    @media print{
+      body{ background:#fff; }
+      .topbar{ display:none; }
+
+      .page{
+        width:210mm;
+        height:297mm;
+        margin:0;
+        padding:10mm 10mm 13mm 10mm;
+        box-shadow:none;
+        page-break-after:always;
+        break-after:page;
+      }
+
+      .page:last-child{
+        page-break-after:auto;
+        break-after:auto;
+      }
+
+      @page{
+        size:A4;
+        margin:0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <strong>❤️ Apostila Falange — Prueba 03 - 3 ETAPA </strong>
+    <button class="print-btn" onclick="window.print()">🖨️ Imprimir / Salvar em PDF</button>
+  </div>
+
+  <!-- PÁGINA 1 -->
+  <section class="page">
+    <div class="content">
+
+      <header class="header">
+        <div class="kicker">Apostila Falange — Espanhol</div>
+        <h1>Prueba 03 3 ETAPA — Mi Familia y Cariño</h1>
+        <p class="subtitle">Ensino Fundamental • AEE friendly • Sem internet</p>
+        <div class="bars">
+          <span class="bar pink"></span><span class="bar red"></span><span class="bar yellow"></span><span class="bar blue"></span><span class="bar violet"></span>
+        </div>
+      </header>
+
+      <div class="student-box">
+        <div class="full line">Nome: </div>
+        <div class="line">Escola: </div>
+        <div class="line">Turma: </div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title">👨‍👩‍👧‍👦 <span class="badge">Explicação</span> O amor não tem fronteiras!</h2>
+        <div class="explain">
+          <p>Hoje vamos falar das pessoas da família em espanhol. As palavras mudam um pouco, mas o <b>carinho</b> é o mesmo.</p>
+          <p><b>Dica especial:</b> o “NH” do português aparece como <span class="highlight">Ñ</span> no espanhol.</p>
+          <p>Exemplo: <b>cariño</b> significa carinho. A meta da aula é reconhecer pessoas da família e escrever: <b>Yo amo a mi familia</b>.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">📸 <span class="badge red">Atividade 1</span> Álbum da família</h2>
+        <p>Observe as imagens e leia os nomes em espanhol.</p>
+
+        <div class="family-grid">
+          <div class="family-card"><span class="emoji">👩‍🦱</span>Madre<br><small>Mãe</small></div>
+          <div class="family-card"><span class="emoji">👨</span>Padre<br><small>Pai</small></div>
+          <div class="family-card"><span class="emoji">👦</span>Hijo<br><small>Filho</small></div>
+          <div class="family-card"><span class="emoji">👧</span>Hermana<br><small>Irmã</small></div>
+          <div class="family-card"><span class="emoji">🧒</span>Hermano<br><small>Irmão</small></div>
+          <div class="family-card"><span class="emoji">👴</span>Abuelo<br><small>Avô</small></div>
+          <div class="family-card"><span class="emoji">👵</span>Abuela<br><small>Avó</small></div>
+          <div class="family-card"><span class="emoji">💞</span>Familia<br><small>Família</small></div>
+        </div>
+
+        <p><b>Copie três palavras do álbum:</b></p>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">🎧 <span class="badge blue">Atividade 2</span> Letra Ñ</h2>
+        <p>Leia e copie as palavras com <b>Ñ</b>.</p>
+        <div class="word-bank">
+          <span class="word">Ñ</span>
+          <span class="word">Cariño</span>
+          <span class="word">Niño</span>
+          <span class="word">Mi niño</span>
+        </div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </section>
+
+    </div>
+
+    <footer class="footer">
+      <span>Falange Educacional</span>
+      <span class="page-number">1</span>
+      <span>Uso pedagógico</span>
+    </footer>
+  </section>
+
+  <!-- PÁGINA 2 -->
+  <section class="page">
+    <div class="content">
+
+      <header class="header">
+        <div class="kicker">Atividades impressas</div>
+        <h1>Mi Familia</h1>
+        <p class="subtitle">Carinho, associação e vocabulário</p>
+        <div class="bars">
+          <span class="bar pink"></span><span class="bar red"></span><span class="bar yellow"></span><span class="bar blue"></span><span class="bar violet"></span>
+        </div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">💓 <span class="badge red">Atividade 3</span> Mensagem de carinho</h2>
+        <p>Leia a frase abaixo:</p>
+        <div class="heart-box">Yo amo a mi familia ❤️</div>
+        <p>Agora copie a frase:</p>
+        <div class="big-line"></div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">🧩 <span class="badge violet">Atividade 4</span> Ligue palavra e figura</h2>
+        <p>Ligue cada imagem à palavra correta.</p>
+
+        <div class="match-grid">
+          <div class="match-item">👩‍🦱 → __________________</div><div class="match-item">Padre</div>
+          <div class="match-item">👨 → __________________</div><div class="match-item">Abuelo</div>
+          <div class="match-item">👴 → __________________</div><div class="match-item">Hijo</div>
+          <div class="match-item">👦 → __________________</div><div class="match-item">Madre</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">🧠 <span class="badge green">Atividade 5</span> Quiz</h2>
+        <p><b>Quem é Madre?</b></p>
+        <div class="options">
+          <div class="option">( &nbsp; ) Mãe 👩‍🦱</div>
+          <div class="option">( &nbsp; ) Pai 👨</div>
+          <div class="option">( &nbsp; ) Avô 👴</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">🔢 <span class="badge orange">Atividade 6</span> Ordem simples</h2>
+        <p>Copie a ordem correta:</p>
+        <div class="sequence">Madre → Padre → Hijo</div>
+        <div class="big-line"></div>
+
+        <p>Agora complete:</p>
+        <p>1º ____________________ &nbsp;&nbsp; 2º ____________________ &nbsp;&nbsp; 3º ____________________</p>
+      </section>
+
+    </div>
+
+    <footer class="footer">
+      <span>Falange Educacional</span>
+      <span class="page-number">2</span>
+      <span>Uso pedagógico</span>
+    </footer>
+  </section>
+
+  <!-- PÁGINA 3 -->
+  <section class="page">
+    <div class="content">
+
+      <header class="header">
+        <div class="kicker">Fixação</div>
+        <h1>Memória no papel</h1>
+        <p class="subtitle">Associe, marque e escreva</p>
+        <div class="bars">
+          <span class="bar pink"></span><span class="bar red"></span><span class="bar yellow"></span><span class="bar blue"></span><span class="bar violet"></span>
+        </div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">🃏 <span class="badge green">Atividade 7</span> Pares da família</h2>
+        <p>Forme os pares corretos ligando as colunas.</p>
+
+        <div class="match-grid">
+          <div class="match-item">👩‍🦱 Madre</div><div class="match-item">Filho 👦</div>
+          <div class="match-item">👨 Padre</div><div class="match-item">Avó 👵</div>
+          <div class="match-item">👦 Hijo</div><div class="match-item">Mãe 👩‍🦱</div>
+          <div class="match-item">👴 Abuelo</div><div class="match-item">Pai 👨</div>
+          <div class="match-item">👵 Abuela</div><div class="match-item">Avô 👴</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">✍️ <span class="badge">Atividade 8</span> Escrita guiada</h2>
+
+        <p><b>Modelo 1:</b> Mi familia es bonita.</p>
+        <p><b>Modelo 2:</b> Yo amo a mi madre.</p>
+
+        <p>Frase 1 — comece com <b>Mi familia</b>:</p>
+        <div class="big-line"></div>
+
+        <p>Frase 2 — comece com <b>Yo amo a mi</b>:</p>
+        <div class="big-line"></div>
+
+        <p>Use as palavras, se precisar:</p>
+        <div class="word-bank">
+          <span class="word">Madre</span>
+          <span class="word">Padre</span>
+          <span class="word">Abuela</span>
+          <span class="word">Abuelo</span>
+          <span class="word">Familia</span>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="footer">
+      <span>Falange Educacional</span>
+      <span class="page-number">3</span>
+      <span>Uso pedagógico</span>
+    </footer>
+  </section>
+
+  <!-- PÁGINA 4 -->
+  <section class="page">
+    <div class="content">
+
+      <header class="header">
+        <div class="kicker">Fechamento da aula</div>
+        <h1>Reforço e orientação</h1>
+        <p class="subtitle">Atividades finais sem cortes</p>
+        <div class="bars">
+          <span class="bar pink"></span><span class="bar red"></span><span class="bar yellow"></span><span class="bar blue"></span><span class="bar violet"></span>
+        </div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">🎯 <span class="badge green">Atividade 9</span> Reforço</h2>
+
+        <p><b>1.</b> Familia significa:</p>
+        <div class="big-line"></div>
+
+        <p><b>2.</b> Madre significa:</p>
+        <div class="big-line"></div>
+
+        <p><b>3.</b> Padre significa:</p>
+        <div class="big-line"></div>
+
+        <p><b>4.</b> Escreva uma palavra com Ñ:</p>
+        <div class="big-line"></div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">💞 <span class="badge red">Atividade 10</span> Minha família</h2>
+        <p>Desenhe ou escreva o nome de uma pessoa importante da sua família.</p>
+        <div style="height:78mm; border:2px dashed #9ca3af; border-radius:12px; background:#f9fafb; margin-top:8px;"></div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">📌 <span class="badge violet">Orientação pedagógica</span></h2>
+        <div class="orientation">
+          <p>Esta apostila trabalha vocabulário familiar em espanhol, leitura de palavras simples, associação imagem-palavra, escrita guiada e expressão de afeto.</p>
+          <p>As atividades digitais da aula original foram adaptadas para uso impresso, sem necessidade de internet, áudio, celular ou computador.</p>
+          <p><b>Habilidades desenvolvidas:</b> ampliação de vocabulário, leitura inicial em língua espanhola, atenção visual, escrita guiada e valorização dos vínculos familiares.</p>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="footer">
+      <span>Falange Educacional</span>
+      <span class="page-number">4</span>
+      <span>Uso pedagógico</span>
+    </footer>
+  </section>
+
+</body>
+</html>
